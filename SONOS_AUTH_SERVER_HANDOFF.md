@@ -1,6 +1,6 @@
 # Sonos Auth Server Handoff
 
-This app uses the hosted OAuth broker at `https://sonos-auth.alania-bonn.de`.
+This app uses the hosted OAuth broker at `https://sonos-auth.anthony.software`.
 The macOS app does not store a Sonos client secret and does not expect the user
 to copy tokens manually.
 
@@ -144,9 +144,9 @@ service failures so the app can retry with the stored session.
 ## Manual Checks
 
 ```bash
-curl -i https://sonos-auth.alania-bonn.de/health
-curl -i -X POST https://sonos-auth.alania-bonn.de/oauth/start
-curl -i https://sonos-auth.alania-bonn.de/oauth/status/<login_id>
+curl -i https://sonos-auth.anthony.software/health
+curl -i -X POST https://sonos-auth.anthony.software/oauth/start
+curl -i https://sonos-auth.anthony.software/oauth/status/<login_id>
 ```
 
 For callback debugging, inspect server logs around:
