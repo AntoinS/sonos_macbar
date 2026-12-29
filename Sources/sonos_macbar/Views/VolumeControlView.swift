@@ -4,6 +4,7 @@ struct VolumeControlView: View {
     let state: SonosState
     let player: SonosPlayer
     let language: AppLanguage
+    var fineVolumeControl = false
 
     var body: some View {
         HStack(spacing: 8) {
@@ -21,6 +22,7 @@ struct VolumeControlView: View {
                 title: language.volume,
                 value: player.volume,
                 range: 0...100,
+                scale: fineVolumeControl ? .fineLowVolume : .linear,
                 isDimmed: player.muted,
                 displayValue: { player.muted ? language.off : String($0) },
                 spokenValue: { language.volumeValue(isMuted: player.muted, volume: $0) },

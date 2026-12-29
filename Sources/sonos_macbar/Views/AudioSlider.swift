@@ -1,9 +1,34 @@
 import SwiftUI
 
+enum AudioSliderScale {
+    case linear
+    case fineLowVolume
+
+    private var midpoint: CGFloat { self == .fineLowVolume ? 0.7 : 0.5 }
+
+    func position(for value: Int, in range: ClosedRange<Int>) -> CGFloat {
+        let clamped = min(range.upperBound, max(range.lowerBound, value))
+        let fraction = CGFloat(clamped - range.lowerBound) / CGFloat(range.upperBound - range.lowerBound)
+        if fraction <= 0.5 {
+            return fraction * 2 * midpoint
+        }
+        return midpoint + (fraction - 0.5) * 2 * (1 - midpoint)
+    }
+
+    func value(at position: CGFloat, in range: ClosedRange<Int>) -> Int {
+        let progress = min(1, max(0, position))
+        let fraction = progress <= midpoint
+            ? 0.5 * progress / midpoint
+            : 0.5 + 0.5 * (progress - midpoint) / (1 - midpoint)
+        return range.lowerBound + Int((fraction * CGFloat(range.upperBound - range.lowerBound)).rounded())
+    }
+}
+
 struct AudioSlider: View {
     let title: String
     let value: Int
     let range: ClosedRange<Int>
+    var scale: AudioSliderScale = .linear
     var isDimmed = false
     var displayValue: (Int) -> String = { String($0) }
     var spokenValue: ((Int) -> String)?
@@ -11,14 +36,15 @@ struct AudioSlider: View {
     let onCommit: (Int) -> Void
 
     @State private var draft: Int?
+    private let thumbSize: CGFloat = 14
 
     private var currentValue: Int { draft ?? value }
 
     var body: some View {
         HStack(spacing: 10) {
             GeometryReader { proxy in
-                let width = max(proxy.size.width, 1)
-                let progress = min(1, max(0, CGFloat(currentValue - range.lowerBound) / CGFloat(range.upperBound - range.lowerBound)))
+                let width = max(proxy.size.width - thumbSize, 1)
+                let offset = width * scale.position(for: currentValue, in: range)
 
                 ZStack(alignment: .leading) {
                     Capsule()
@@ -27,14 +53,14 @@ struct AudioSlider: View {
 
                     Capsule()
                         .fill(Color.primary.opacity(isDimmed ? 0.22 : 0.55))
-                        .frame(width: max(4, width * progress), height: 4)
+                        .frame(width: offset + thumbSize / 2, height: 4)
 
                     Circle()
                         .fill(Color(nsColor: .controlBackgroundColor))
-                        .frame(width: 14, height: 14)
+                        .frame(width: thumbSize, height: thumbSize)
                         .overlay(Circle().stroke(Color.primary.opacity(0.14), lineWidth: 1))
                         .shadow(color: .black.opacity(0.12), radius: 2, y: 1)
-                        .offset(x: max(0, min(width - 14, width * progress - 7)))
+                        .offset(x: offset)
                 }
                 .frame(height: 28)
                 .contentShape(Rectangle())
@@ -78,7 +104,6 @@ struct AudioSlider: View {
     }
 
     private func sliderValue(at location: CGFloat, width: CGFloat) -> Int {
-        let progress = min(1, max(0, location / width))
-        return range.lowerBound + Int((progress * CGFloat(range.upperBound - range.lowerBound)).rounded())
+        scale.value(at: (location - thumbSize / 2) / width, in: range)
     }
 }

@@ -101,6 +101,16 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         isGerman ? "Nicht verbunden" : "Not connected"
     }
 
+    var fineVolumeControl: String {
+        isGerman ? "Leise Pegel feiner regeln" : "Fine control at low volumes"
+    }
+
+    var fineVolumeHelp: String {
+        isGerman
+            ? "Die Lautstärkestufen 0 bis 50 nutzen 70 % des Reglerwegs."
+            : "Volume levels 0 to 50 use 70% of the slider."
+    }
+
     var language: String {
         switch self {
         case .english:

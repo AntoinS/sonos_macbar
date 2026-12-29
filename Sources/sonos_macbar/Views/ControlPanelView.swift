@@ -4,6 +4,7 @@ struct ControlPanelView: View {
     let cloudState: SonosState
     let localState: SonosState
     @AppStorage("sonosConnectionMode") private var connectionMode = SonosConnectionMode.cloud
+    @AppStorage("fineVolumeControl") private var fineVolumeControl = false
     @AppStorage(AppLanguage.storageKey) private var appLanguageRawValue = AppLanguage.english.rawValue
     @State private var page: Page = .controls
 
@@ -31,7 +32,8 @@ struct ControlPanelView: View {
                     state: state,
                     language: appLanguage,
                     appLanguageRawValue: $appLanguageRawValue,
-                    connectionMode: $connectionMode
+                    connectionMode: $connectionMode,
+                    fineVolumeControl: $fineVolumeControl
                 ) {
                     page = .controls
                 }
@@ -57,7 +59,10 @@ struct ControlPanelView: View {
 
                         PanelCard {
                             VStack(spacing: 9) {
-                                VolumeControlView(state: state, player: player, language: appLanguage)
+                                VolumeControlView(
+                                    state: state, player: player, language: appLanguage,
+                                    fineVolumeControl: fineVolumeControl
+                                )
                                 if player.supportsEnhanceDialog || player.supportsNightMode {
                                     Divider()
                                     HomeTheaterControlsView(state: state, player: player, language: appLanguage)

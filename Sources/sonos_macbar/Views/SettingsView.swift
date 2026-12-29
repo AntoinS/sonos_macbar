@@ -5,6 +5,7 @@ struct SettingsView: View {
     let language: AppLanguage
     @Binding var appLanguageRawValue: String
     @Binding var connectionMode: SonosConnectionMode
+    @Binding var fineVolumeControl: Bool
     let closeAction: () -> Void
 
     @State private var isConfirmingDisconnect = false
@@ -33,6 +34,19 @@ struct SettingsView: View {
 
             PanelCard {
                 VStack(spacing: 0) {
+                    HStack(spacing: 8) {
+                        PanelIcon("speaker.wave.1.fill", tint: .blue)
+                        Text(language.fineVolumeControl)
+                        Spacer()
+                        Toggle(language.fineVolumeControl, isOn: $fineVolumeControl)
+                            .labelsHidden()
+                            .toggleStyle(.switch)
+                            .controlSize(.small)
+                    }
+                    .font(.callout)
+                    .help(language.fineVolumeHelp)
+                    .padding(10)
+                    rowDivider
                     languageRow.padding(10)
                     rowDivider
                     AppUpdateView(language: language).padding(10)

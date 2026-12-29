@@ -66,6 +66,10 @@ every two seconds.
 In **Cloud** mode, connect your Sonos account in the browser. Macbar keeps the
 connection in the macOS Keychain and uses longer polling intervals.
 
+Enable **Settings → Fine control at low volumes** to give volume levels 0–50
+the first 70% of the slider. The remaining 30% covers levels 50–100.
+The default is linear. Switching scales leaves the current volume unchanged.
+
 Select the **Equalizer** icon next to Settings to open the EQ for the selected
 room. Bass, treble and Sub level use the same slider design as the volume
 control. Select **×** to return to the control panel.
