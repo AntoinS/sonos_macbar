@@ -5,7 +5,7 @@ APP_NAME="Sonos Macbar"
 EXECUTABLE_NAME="sonos_macbar"
 BUNDLE_EXECUTABLE_NAME="SonosMacbar"
 BUNDLE_ID="${SONOS_MACBAR_BUNDLE_ID:-de.alania-bonn.sonos-macbar}"
-VERSION="${SONOS_MACBAR_VERSION:-0.2.11}"
+VERSION="${SONOS_MACBAR_VERSION:-0.2.12}"
 SCRATCH_DIR="${TMPDIR:-/tmp}/sonos_macbar-swiftpm-build"
 DIST_DIR="${SONOS_MACBAR_DIST_DIR:-dist}"
 APP_DIR="${DIST_DIR}/${APP_NAME}.app"
@@ -16,9 +16,6 @@ FRAMEWORKS_DIR="${CONTENTS_DIR}/Frameworks"
 SPARKLE_ARTIFACT="${SCRATCH_DIR}/artifacts/sparkle/Sparkle"
 SPARKLE_PUBLIC_KEY="${SONOS_MACBAR_SPARKLE_PUBLIC_KEY:-}"
 UPDATE_FEED_URL="${SONOS_MACBAR_UPDATE_FEED_URL:-https://github.com/AntoinS/sonos_macbar/releases/latest/download/appcast.xml}"
-SOURCE_ICON="Resources/AppIcon/app-icon.png"
-APP_ICON="AppIcon.icns"
-GENERATED_APP_ICON="${TMPDIR:-/tmp}/sonos_macbar-${APP_ICON}"
 MENU_BAR_ICON_SOURCE="Resources/AppIcon/menu-bar-icon.png"
 MENU_BAR_ICON="MenuBarIcon.png"
 
@@ -27,12 +24,6 @@ cd "$(dirname "$0")/.."
 export CLANG_MODULE_CACHE_PATH="${CLANG_MODULE_CACHE_PATH:-${TMPDIR:-/tmp}/sonos_macbar-clang-cache}"
 export SWIFT_MODULE_CACHE_PATH="${SWIFT_MODULE_CACHE_PATH:-${TMPDIR:-/tmp}/sonos_macbar-swift-cache}"
 
-APP_ICON_SOURCE="Resources/${APP_ICON}"
-if [[ ! -f "${APP_ICON_SOURCE}" || "${SOURCE_ICON}" -nt "${APP_ICON_SOURCE}" ]]; then
-    SONOS_MACBAR_APP_ICON_OUTPUT="${GENERATED_APP_ICON}" bash scripts/generate_app_icon.sh
-    APP_ICON_SOURCE="${GENERATED_APP_ICON}"
-fi
-
 swift build -c release --disable-sandbox --scratch-path "$SCRATCH_DIR"
 
 rm -rf "$APP_DIR"
@@ -40,7 +31,7 @@ mkdir -p "$MACOS_DIR" "$RESOURCES_DIR" "$FRAMEWORKS_DIR"
 
 cp "${SCRATCH_DIR}/release/${EXECUTABLE_NAME}" "${MACOS_DIR}/${BUNDLE_EXECUTABLE_NAME}"
 chmod +x "${MACOS_DIR}/${BUNDLE_EXECUTABLE_NAME}"
-cp "${APP_ICON_SOURCE}" "${RESOURCES_DIR}/${APP_ICON}"
+bash scripts/generate_app_icon.sh "$RESOURCES_DIR"
 cp "${MENU_BAR_ICON_SOURCE}" "${RESOURCES_DIR}/${MENU_BAR_ICON}"
 cp "Resources/UPnPCast-LICENSE.txt" "${RESOURCES_DIR}/"
 install -m 644 "${SCRATCH_DIR}/checkouts/Sparkle/LICENSE" "${RESOURCES_DIR}/Sparkle-LICENSE.txt"
@@ -67,6 +58,8 @@ cat > "${CONTENTS_DIR}/Info.plist" <<PLIST
     <key>CFBundleIdentifier</key>
     <string>${BUNDLE_ID}</string>
     <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>CFBundleIconName</key>
     <string>AppIcon</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>

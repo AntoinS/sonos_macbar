@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="Resources/AppIcon/app-icon.png" alt="Sonos Macbar icon" width="180" />
+  <img src="Resources/AppIcon/app-icon.png" alt="Sonos Macbar" width="180" height="180" />
 
   <h1>Sonos Macbar</h1>
 
@@ -169,6 +169,8 @@ open "/Applications/Sonos Macbar.app"
 This one-time step removes the download quarantine from the local copy.
 
 ### Build manually
+
+Use Xcode 26 or later to compile the [Icon Composer project](Resources/AppIcon.icon) with the app.
 
 ```bash
 bash scripts/build_app.sh
