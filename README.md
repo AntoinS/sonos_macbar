@@ -50,7 +50,7 @@
 <div align="center">
   <img src="assets/screenshots/equalizer.png" width="350" align="top" alt="Equalizer view with bass, treble, Sub level and loudness controls" />
   &nbsp;&nbsp;
-  <img src="assets/screenshots/settings.png" width="350" align="top" alt="Settings in v0.2.10 with Volume Slider, Control Mode and the collapsed private mode guide" />
+  <img src="assets/screenshots/settings.png" width="350" align="top" alt="Settings with Fine-tune volume, Control Mode and the collapsed private mode guide" />
 </div>
 
 ## How it works
@@ -72,8 +72,8 @@ every two seconds.
 In **Cloud** mode, connect your Sonos account in the browser. Macbar keeps the
 connection in the macOS Keychain and uses longer polling intervals.
 
-Enable **Settings → Volume Slider** (**Lautstärke-Pegler** in German) to give volume levels 0–50
-the first 70% of the slider. The remaining 30% covers levels 50–100.
+Enable **Settings → Fine-tune volume** (**Lautstärke feinjustieren** in German)
+to give volume levels 0–50 the first 70% of the slider. The remaining 30% covers levels 50–100.
 The default is linear. Switching scales leaves the current volume unchanged.
 
 Select the **Equalizer** icon next to Settings to open the EQ for the selected

@@ -102,7 +102,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     }
 
     var fineVolumeControl: String {
-        isGerman ? "Lautstärke-Pegler" : "Volume Slider"
+        isGerman ? "Lautstärke feinjustieren" : "Fine-tune volume"
     }
 
     var fineVolumeHelp: String {
