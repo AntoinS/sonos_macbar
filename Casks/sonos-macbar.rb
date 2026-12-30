@@ -1,6 +1,6 @@
 cask "sonos-macbar" do
-  version "0.2.9"
-  sha256 "1ae2a72e42b5fdd7e4fe1c3338a21c30fd223aedc959ca61bbe757d92a668c25"
+  version "0.2.10"
+  sha256 "5a49267a024f1f53aa420274b7b4a7ca1fe6225e1c6fdae018c3a406514f2a89"
 
   url "https://github.com/AntoinS/sonos_macbar/releases/download/v#{version}/Sonos-Macbar-#{version}.zip"
   name "Sonos Macbar"
