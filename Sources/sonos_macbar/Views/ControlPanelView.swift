@@ -112,6 +112,9 @@ struct ControlPanelView: View {
                 }
             }
         }
+        .onChange(of: state.isPopoverOpen) { _, isOpen in
+            if !isOpen { page = .controls }
+        }
         .onChange(of: connectionMode) { previous, _ in
             let previousState = previous == .local ? localState : cloudState
             previousState.cancelPendingVolumeUpdate()

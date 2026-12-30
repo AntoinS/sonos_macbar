@@ -11,6 +11,7 @@ struct SettingsView: View {
     @State private var isConfirmingDisconnect = false
     @State private var isDisconnecting = false
     @State private var showsControlModeInfo = false
+    @State private var showsPrivateModeGuide = false
 
     var body: some View {
         VStack(spacing: 10) {
@@ -52,6 +53,8 @@ struct SettingsView: View {
                     AppUpdateView(language: language).padding(10)
                     rowDivider
                     connectionModeFooter
+                    rowDivider
+                    privateModeGuide.padding(10)
                 }
             }
         }
@@ -158,6 +161,39 @@ struct SettingsView: View {
         .controlSize(.small)
         .padding(.horizontal, 10)
         .padding(.vertical, 5)
+    }
+
+    private var privateModeGuide: some View {
+        DisclosureGroup(isExpanded: $showsPrivateModeGuide) {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(language.privateModePath)
+                Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 3) {
+                    GridRow {
+                        Text(language.authentication)
+                        Text(language.on).bold()
+                    }
+                    GridRow {
+                        Text("UPnP")
+                        Text(language.on).bold()
+                    }
+                    GridRow {
+                        Text(language.guestAccess)
+                        Text(language.off).bold()
+                    }
+                }
+                Text(language.privateModeLocalAccess)
+                Text(language.privateModePlayback)
+            }
+            .font(.caption)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.top, 6)
+        } label: {
+            Text(language.privateModeTitle)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+                .onTapGesture { showsPrivateModeGuide.toggle() }
+        }
+        .font(.callout)
     }
 
     private var roomRow: some View {

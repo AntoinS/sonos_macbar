@@ -102,7 +102,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     }
 
     var fineVolumeControl: String {
-        isGerman ? "Leise Pegel feiner regeln" : "Fine control at low volumes"
+        isGerman ? "Lautstärke-Pegler" : "Volume Slider"
     }
 
     var fineVolumeHelp: String {
@@ -213,6 +213,26 @@ enum AppLanguage: String, CaseIterable, Identifiable {
             ? "Über dein Sonos-Konto, auch von unterwegs. Sonos begrenzt die Zahl der Anfragen."
             : "Via your Sonos account, even away from home. Sonos limits the number of requests."
     }
+
+    var privateModeTitle: String { isGerman ? "Privatmodus einrichten" : "Set up private mode" }
+    var privateModePath: String {
+        isGerman
+            ? "Öffne in der mobilen Sonos-App Account → Datenschutz und Sicherheit → Sicherheit von Verbindungen. Mit diesen Werten schränkst du den Gastzugriff ein."
+            : "Open the Sonos app on your phone or tablet. Go to Account → Privacy & Security → Connection Security and use these settings to limit guest access."
+    }
+    var authentication: String { isGerman ? "Authentifizierung" : "Authentication" }
+    var guestAccess: String { isGerman ? "Gästezugang" : "Guest Access" }
+    var privateModeLocalAccess: String {
+        isGerman
+            ? "Macbar braucht UPnP für die lokale Steuerung und den Equalizer. Andere UPnP-Apps im Heimnetz können Sonos weiterhin steuern."
+            : "Macbar needs UPnP for local control and the equalizer. Other UPnP apps on your network can still control Sonos."
+    }
+    var privateModePlayback: String {
+        isGerman
+            ? "AirPlay und Spotify Connect können auch auf deinen Geräten ausfallen. Fehlt der Raum in Spotify, verknüpfe dein Spotify-Konto mit Sonos, starte in der Sonos-App einen Titel und schau später unter „In einem anderen Netzwerk“ nach."
+            : "AirPlay and Spotify Connect may stop working on your devices too. If your room is missing in Spotify, link your Spotify account to Sonos, play a track in the Sonos app and check Spotify for devices on other networks later."
+    }
+
     var connectedLocally: String { isGerman ? "Lokal verbunden" : "Connected locally" }
     var searchingLocalRooms: String { isGerman ? "Suche nach Sonos im Heimnetz …" : "Looking for Sonos on the network…" }
     var localNetworkHelp: String {
